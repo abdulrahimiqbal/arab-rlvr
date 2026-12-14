@@ -1,0 +1,19 @@
+{
+  "total_verified": 1180,
+  "train_count": 1086,
+  "valid_count": 94,
+  "by_domain": {
+    "combinatorics_prob": 120,
+    "qudrat_multi_step": 267,
+    "arabic_orthography_abjad": 150,
+    "saudi_zatca_finance": 140,
+    "saudi_labor_mirath_zakat": 180,
+    "z3_optimization": 84,
+    "number_theory_mod": 118,
+    "arabic_ifeval_constraints": 121
+  },
+  "by_source": {
+    "humain-m3-preview-rlvr-verified": 850,
+    "symbolic-verifier-trace": 330
+  }
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "task_id": "LN01_odd_sum_square",
+    "lang": "ar",
+    "passed": true,
+    "solved_on_turn": 2,
+    "turns": [
+      {
+        "turn": 1,
+        "completion_id": "chatcmpl-fb3097fd-2711-4d18-82cf-93d9965ed663",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 17943,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      },
+      {
+        "turn": 2,
+        "completion_id": "chatcmpl-f50515ea-8a22-4a9d-9c04-036abd9e341a",
+        "finish_reason": "stop",
+        "completion_tokens": 1519,
+        "latency_ms": 7829,
+        "passed": true,
+        "extracted": "lean4_kernel_ok",
+        "feedback": "Lean 4 kernel accepted proof (exit 0, zero sorry/axioms).",
+        "content": "```lean\ndef oddSum : Nat → Nat\n  | 0 => 0\n  | n + 1 => oddSum n + (2 * n + 1)\n\ntheorem oddSum_eq_sq (n : Nat) : oddSum n = n * n := by\n  induction n with\n  | zero => simp [oddSum]\n  | succ n ih => simp [oddSum, ih, Nat.mul_add, Nat.add_mul]; omega\n```"
+      }
+    ]
+  },
+  {
+    "task_id": "LN02_cube_sub_self_mod6",
+    "lang": "ar",
+    "passed": false,
+    "solved_on_turn": null,
+    "turns": [
+      {
+        "turn": 1,
+        "completion_id": "chatcmpl-b110e6d5-875b-4b0c-831d-15a2e481ae64",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 17146,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      },
+      {
+        "turn": 2,
+        "completion_id": "chatcmpl-d306f353-503d-4a8b-9818-23a8fd79df1d",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 15794,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      },
+      {
+        "turn": 3,
+        "completion_id": "chatcmpl-147374aa-8503-4697-8334-47eea8c58868",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 15636,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      }
+    ]
+  },
+  {
+    "task_id": "LN03_fib_exp_bound",
+    "lang": "ar",
+    "passed": false,
+    "solved_on_turn": null,
+    "turns": [
+      {
+        "turn": 1,
+        "completion_id": "chatcmpl-74ba9114-706f-41fa-881e-0f2e06695dd3",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 17282,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      },
+      {
+        "turn": 2,
+        "completion_id": "chatcmpl-f6d893ae-9e0e-4365-840f-c5d35a343464",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 14476,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      },
+      {
+        "turn": 3,
+        "completion_id": "chatcmpl-d66c336d-c487-433d-b4e0-368e36359848",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 14391,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      }
+    ]
+  },
+  {
+    "task_id": "LN04_zatca_vat_policy_invariant",
+    "lang": "ar",
+    "passed": false,
+    "solved_on_turn": null,
+    "turns": [
+      {
+        "turn": 1,
+        "completion_id": "chatcmpl-78cf07f3-bf12-466d-8998-e2a80526138e",
+        "finish_reason": "length",
+        "completion_tokens": 4096,
+        "latency_ms": 17943,
+        "passed": false,
+        "extracted": "",
+        "feedback": "No Lean 4 code block found.",
+        "content": ""
+      },
+      {
+        "turn": 2,
+        "completion_id": "chatcmpl-e31cd4c1-43cd-46d0-bca8-9ec627654dea",
+        "finish_reason": "stop",
+        "completion_tokens": 4037,
+        "latency_ms": 15611,
+        "passed": false,
+        "extracted": "lean4_compile_error",
+        "feedback": "LEAN_KERNEL_ERROR (exit 1):\nSolution.lean:8:5: error: unknown tactic\nSolution.lean:4:10: error: Function expected at\n  Nat.div_le_div_right h1\nbut this term has type\n  a * 115 / ?m.70 ≤ b * 115 / ?m.70\n\nNote: Expected a function because this term is being applied to the argument\n  100\nSolution.lean:6:51: error: Function expected at\n  Nat.div_le_div_right h2\nbut this term has type\n  a * 100 / ?m.132 ≤ a * 115 / ?m.132\n\nNote: Expected a function because this term is being applied to the argument\n  100\nSolution.lean:7:58: error: numerals are data in Lean, but the expected type is a proposition\n  0 < ?m.149 : Prop\nSolution.lean:5:2: error: unsolved goals\ncase right\na b : Nat\nh : a ≤ b\nh2 : a * 100 ≤ a * 115\nh3 : a * 100 / 100 ≤ a * 115 / 100\nh4 : a * 100 / 100 = a\n⊢ a ≤ a * 115 / 100\nFix the Lean 4 proof and return the complete compilable ```lean code block.",
+        "content": "```lean\ntheorem zatca_vat_monotone (a b : Nat) (h : a ≤ b) : (a * 115) / 100 ≤ (b * 115) / 100 ∧ a ≤ (a * 115) / 100 := by\n  constructor\n  · have h1 : a * 115 ≤ b * 115 := Nat.mul_le_mul_right 115 h\n    exact Nat.div_le_div_right h1 100\n  · have h2 : a * 100 ≤ a * 115 := Nat.mul_le_mul_left a (by omega : 100 ≤ 115)\n    have h3 : (a * 100) / 100 ≤ (a * 115) / 100 := Nat.div_le_div_right h2 100\n    have h4 : (a * 100) / 100 = a := Nat.mul_div_cancel a 100 (by omega : 100 > 0)\n    linarith\n```"
+      },
+      {
+        "turn": 3,
+        "completion_id": "chatcmpl-bcff856f-2dfc-444e-8442-8ac2ea12fad8",
+        "finish_reason": "stop",
+        "completion_tokens": 209,
+        "latency_ms": 4449,
+        "passed": false,
+        "extracted": "lean4_compile_error",
+        "feedback": "LEAN_KERNEL_ERROR (exit 1):\nSolution.lean:8:5: error: unknown tactic\nSolution.lean:4:31: error: Invalid argument name `m` for function `Nat.div_le_div_right`\n\nHint: Perhaps you meant one of the following parameter names:\n  • `a`: m̵a̲\n  • `b`: m̵b̲\n  • `c`: m̵c̲\n  • `h`: m̵h̲\nSolution.lean:6:68: error: Invalid argument name `m` for function `Nat.div_le_div_right`\n\nHint: Perhaps you meant one of the following parameter names:\n  • `a`: m̵a̲\n  • `b`: m̵b̲\n  • `c`: m̵c̲\n  • `h`: m̵h̲\nSolution.lean:7:56: error: numerals are data in Lean, but the expected type is a proposition\n  0 < ?m.149 : Prop\nSolution.lean:5:2: error: unsolved goals\ncase right\na b : Nat\nh : a ≤ b\nh2 : a * 100 ≤ a * 115\nh3 : a * 100 / 100 ≤ a * 115 / 100\nh4 : a * 100 / 100 = a\n⊢ a ≤ a * 115 / 100\nFix the Lean 4 proof and return the complete compilable ```lean code block.",
+        "content": "```lean\ntheorem zatca_vat_monotone (a b : Nat) (h : a ≤ b) : (a * 115) / 100 ≤ (b * 115) / 100 ∧ a ≤ (a * 115) / 100 := by\n  constructor\n  · have h1 : a * 115 ≤ b * 115 := Nat.mul_le_mul_right 115 h\n    exact Nat.div_le_div_right (m := 100) h1\n  · have h2 : a * 100 ≤ a * 115 := Nat.mul_le_mul_left a (by omega : 100 ≤ 115)\n    have h3 : a * 100 / 100 ≤ a * 115 / 100 := Nat.div_le_div_right (m := 100) h2\n    have h4 : a * 100 / 100 = a := Nat.mul_div_cancel a 100 (by omega : 100 > 0)\n    linarith\n```"
+      }
+    ]
+  }
+]

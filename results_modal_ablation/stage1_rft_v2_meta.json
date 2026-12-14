@@ -1,0 +1,9 @@
+{
+  "stage": "rft_v2_mixed",
+  "duration_s": 1157.5,
+  "est_gpu_cost_usd": 0.627,
+  "train_loss": 0.3907,
+  "eval_loss": 0.3717,
+  "adapter_path": "/vol/runs/rft_v2_mixed_adapter",
+  "merged_path": "/vol/runs/rft_v2_mixed_merged"
+}

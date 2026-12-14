@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arab-rlvr"
+version = "0.1.0"
+description = "Bilingual Arabic/English Verifiable Reasoning (RLVR) Benchmark & Lean 4 / Z3 Verifier Suite built for HUMAIN M3."
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

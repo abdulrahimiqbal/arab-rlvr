@@ -1,0 +1,13 @@
+{
+  "stage": "rft_v1_plus_grpo",
+  "base_merged_path": "/vol/runs/allam_7b_rft_merged",
+  "duration_s": 974.4,
+  "est_gpu_cost_usd": 0.5278,
+  "num_steps": 45,
+  "total_rollouts": 720,
+  "early10_pass_rate": 0.612,
+  "late10_pass_rate": 0.513,
+  "avg_kl": 0.00511,
+  "adapter_path": "/vol/runs/rft_v1_plus_grpo_adapter",
+  "final_merged_path": "/vol/runs/rft_v1_plus_grpo_merged"
+}

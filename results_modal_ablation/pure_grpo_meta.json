@@ -1,0 +1,13 @@
+{
+  "stage": "pure_grpo_from_base",
+  "base_merged_path": "humain-ai/ALLaM-7B-Instruct-preview",
+  "duration_s": 1007.2,
+  "est_gpu_cost_usd": 0.5456,
+  "num_steps": 45,
+  "total_rollouts": 720,
+  "early10_pass_rate": 0.231,
+  "late10_pass_rate": 0.3,
+  "avg_kl": 0.01745,
+  "adapter_path": "/vol/runs/pure_grpo_from_base_adapter",
+  "final_merged_path": "/vol/runs/pure_grpo_from_base_merged"
+}

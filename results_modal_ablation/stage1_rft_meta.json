@@ -1,0 +1,9 @@
+{
+  "stage": "stage1_rft",
+  "duration_s": 696.8,
+  "est_gpu_cost_usd": 0.3774,
+  "train_loss": 0.2313,
+  "eval_loss": 0.2269,
+  "adapter_path": "/vol/runs/allam_7b_rft_adapter",
+  "merged_path": "/vol/runs/allam_7b_rft_merged"
+}
