@@ -1,6 +1,10 @@
 # ArabRLVR — Procedural Arabic & Sovereign Saudi RLVR Gym + `ALLaM-7B` Post-Training
 
-**An 8-domain zero-contamination procedural Arabic & Sovereign Saudi RLVR environment (`Z3 SMT`, `Lean 4.36.0`, exact zero-float `fractions.Fraction`, and deterministic `Ar-IFEval` verifiers), paired with a reproducible six-way RFT + Online GRPO + Model Soup post-training ablation on HUMAIN's [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) and live diagnostics on `humain-m3-preview`.**
+**An 8-domain zero-contamination procedural Arabic & Sovereign Saudi RLVR environment (`Z3 SMT`, `Lean 4.36.0`, exact zero-float `fractions.Fraction`, and deterministic `Ar-IFEval` verifiers), paired with a reproducible six-way RFT + Online GRPO + Model Soup post-training ablation on HUMAIN's [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) and live diagnostics on `humain-m3-preview` / `humain-m3-research-preview`.**
+
+- **Post-Trained Generalist Model (`Model Soup v1`):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v1
+- **Pure Zero-SFT GRPO Adapter (`88.0%` `ArMATH` OOD):** https://huggingface.co/Rahimiqbal/ALLaM-7B-Zero-GRPO
+- **Verifier-Checked Dataset (`1,180` episodes):** https://huggingface.co/datasets/Rahimiqbal/ArabRLVR-1K
 
 Every ground truth across the procedural gym and benchmark tasks is verified programmatically in [`tests/`](tests/) (`12/12` pytest green, zero LLM-as-a-judge).
 
