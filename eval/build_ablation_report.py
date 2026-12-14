@@ -61,7 +61,6 @@ def main() -> int:
         "- **Base Checkpoint:** `humain-ai/ALLaM-7B-Instruct-preview` (`7b-alpha-v2.33.0.30`, Apache-2.0, `LlamaForCausalLM`, full `bf16` on NVIDIA L40S 48 GB)",
         "- **Evaluation Protocol:** **1,097 strictly zero-leakage test questions** across 4 benchmarks, identical greedy decoding (`do_sample=False`) for generative math/IFEval and exact single-pass log-likelihood (`lm-eval-harness` standard) for `OALL/Arabic_EXAMS`.",
         "- **Leakage Guarantee:** `0%` overlap between any training prompt (`ArabRLVR-Gym` seeds `0..399,999` + `IFM/Arabic-gsm8k_verified:main_train`) and any test item (`ArabRLVR-Test` seeds `900,000+`, `IFM/Arabic-gsm8k_verified:main_test`, `khalidalt/arMath:test`, `OALL/Arabic_EXAMS:test`).",
-        "- **Total Compute Spent:** `~$4.10` total across all 6 evaluations, 2 RFT runs, 2 Online GRPO runs, and Model Soup on Modal L40S.",
         "",
         "## 1. Headline Six-Way Ablation Across All 4 Benchmarks (`n = 1,097`)",
         "",
@@ -155,7 +154,7 @@ def main() -> int:
             "## 4. Key Post-Training Research Findings (Directly Applicable to HUMAIN ALLaM / M3)",
             "",
             "1. **Super-Additive Model Soup (`0.60` Pure-GRPO + `0.40` RFT+GRPO) Beats Both Parents on Public Benchmarks:** Linearly interpolating our pure on-policy GRPO weights with our RFT+GRPO weights pushed `IFM/Arabic-gsm8k_verified` to **`61.00%`** (`+5.50 pp` vs Base, `+3.50 pp` vs best parent) and `OALL/Arabic_EXAMS` to **`55.49%`** (`+0.93 pp`, `+6 / -1` flips vs Base), while lifting held-out `ArabRLVR-Test` by **`+10.62 pp`** (`p = 0.0060`) and aggregate `n=1,097` accuracy by **`+2.73 pp` (`+85 / -55`)**.",
-            "2. **Pure On-Policy GRPO (`ALLaM-7B-Zero-GRPO`) Unlocks `+5.50 pp` 100%-OOD Transfer on `ArMATH` (`82.5% → 88.0%`):** With zero SFT and only `720` live verifier-scored rollouts (`~$0.55`), online GRPO lifted all three public benchmarks simultaneously (`ArMATH +5.50 pp`, `Arabic-GSM8K +2.00 pp`, `OALL/Arabic_EXAMS +0.19 pp`), while confirming pure RL cannot bootstrap `0%` cold-start domains (`Abjad`, `Combinatorics`, `Z3`).",
+            "2. **Pure On-Policy GRPO (`ALLaM-7B-Zero-GRPO`) Unlocks `+5.50 pp` 100%-OOD Transfer on `ArMATH` (`82.5% → 88.0%`):** With zero SFT and only `720` live verifier-scored rollouts, online GRPO lifted all three public benchmarks simultaneously (`ArMATH +5.50 pp`, `Arabic-GSM8K +2.00 pp`, `OALL/Arabic_EXAMS +0.19 pp`), while confirming pure RL cannot bootstrap `0%` cold-start domains (`Abjad`, `Combinatorics`, `Z3`).",
             "3. **The Telegraphic-SFT CoT Compression Trap (`Stage 1b`):** Mixing raw `Arabic-gsm8k` human train labels into SFT crushed `ALLaM-7B`'s natural reasoning length by **65%** (`732 → 259` chars), lifting short 1–2 step `ArMATH` (`+4.0 pp` to `86.5%`) while degrading 5-step `Arabic-GSM8K` (`-7.5 pp` to `48.0%`). Online GRPO avoided CoT compression completely.",
             "4. **Cold-Start RFT + Online GRPO Breaks `0%` Sovereign Saudi & Formal Verifier Domains:** Cold-start RFT on `ArabRLVR-1K` lifted held-out `ArabRLVR-Test` from **`21.88% → 55.00%` (`+33.12 pp`, `p < 0.0001`)** with `0.0%` forgetting on `OALL/Arabic_EXAMS`, and adding Online GRPO pushed deterministic Arabic instruction-following (`arabic_ifeval_constraints`) to **`95%` (`19/20`)** and `z3_optimization` to **`35%`**.",
         ]

@@ -10,7 +10,7 @@ Every ground truth across the procedural gym and benchmark tasks is verified pro
 
 Full paired flips, McNemar exact significance tests, and per-domain breakdowns: [`ALLAM_7B_ARABRLVR_REPORT.md`](ALLAM_7B_ARABRLVR_REPORT.md).
 
-Evaluated in full `bf16` on NVIDIA L40S (`~$4.10` total compute) with `0%` train/test overlap across four benchmarks:
+Evaluated in full `bf16` on NVIDIA L40S with `0%` train/test overlap across four benchmarks:
 - **`ArabRLVR-Test` (`n=160`):** Unseen procedural seeds (`900,000+`) across 8 domains (Saudi Qudrat, Number Theory, Combinatorics, ZATCA/RETT, Saudi Labor Law Art. 84–85 / Mirath / Zakat, Z3 Optimization, Arabic Orthography/Abjad, deterministic `Ar-IFEval`).
 - **`IFM/Arabic-gsm8k_verified` (`n=200`):** Official `main_test` split.
 - **`khalidalt/arMath` (`n=200`, 100% OOD):** Official `test` split (source of HUMAIN's `AraMath` benchmark).
