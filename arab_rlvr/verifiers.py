@@ -139,10 +139,6 @@ def verify_lean4_proof(
     timeout_s: float = 20.0,
 ) -> VerifyResult:
     """Compile and kernel-verify a Lean 4 proof using local `lean` binary (zero sorry/axioms)."""
-    lean_bin = shutil.which("lean") or "/Users/rahim/.elan/bin/lean"
-    if not Path(lean_bin).exists():
-        return VerifyResult(False, "", required_signature, "Local Lean 4 compiler not found.")
-
     proof_src = extract_lean_code(raw_response)
     if not proof_src:
         return VerifyResult(False, "", required_signature, "No Lean 4 code block found.")
@@ -196,6 +192,10 @@ def verify_lean4_proof(
             full_src = f"{header_code}\n\n{proof_src}\n"
     else:
         full_src = proof_src + "\n"
+
+    lean_bin = shutil.which("lean") or "/Users/rahim/.elan/bin/lean"
+    if not Path(lean_bin).exists():
+        return VerifyResult(False, "", required_signature, "Local Lean 4 compiler not found.")
 
     with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", encoding="utf-8", delete=False) as tf:
         tf.write(full_src)
