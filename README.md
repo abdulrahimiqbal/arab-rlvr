@@ -2,8 +2,9 @@
 
 **An 8-domain zero-contamination procedural Arabic & Sovereign Saudi RLVR environment (`Z3 SMT`, `Lean 4.36.0`, exact zero-float `fractions.Fraction`, and deterministic `Ar-IFEval` verifiers), paired with a reproducible six-way RFT + Online GRPO + Model Soup post-training ablation on HUMAIN's [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) and live diagnostics on `humain-m3-preview` / `humain-m3-research-preview`.**
 
-- **Live 10-Model Leaderboard & 240-Trace Explorer (HF Space):** https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard
-- **Post-Trained Generalist Model (`Model Soup v1`):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v1
+- **🏆 #1 Open 7B–9B Model (`ALLaM-7B-ArabRLVR-v2`, `63.30%` Macro, `p = 1.91e-7`):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2
+- **Live 12-Model Leaderboard & Side-by-Side Trace Explorer (HF Space):** https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard
+- **Post-Trained Model v1 (`55.49%` OALL/Arabic_EXAMS):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v1
 - **Pure Zero-SFT GRPO Adapter (`88.0%` `ArMATH` OOD):** https://huggingface.co/Rahimiqbal/ALLaM-7B-Zero-GRPO
 - **Verifier-Checked Dataset (`1,180` episodes):** https://huggingface.co/datasets/Rahimiqbal/ArabRLVR-1K
 
@@ -11,23 +12,25 @@ Every ground truth across the procedural gym and benchmark tasks is verified pro
 
 ---
 
-## Part 1: 10-Model Sovereign Arabic RLVR Leaderboard (`n = 1,097` Zero-Leakage Items)
+## Part 1: Sovereign Arabic RLVR Leaderboard (`n = 1,097` Zero-Leakage Items)
 
-Interactive leaderboard, 8-domain heatmap, and side-by-side 240-trace RTL explorer: https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard  
+Interactive leaderboard, 8-domain heatmap, and side-by-side RTL trace explorer: https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard  
 Full breakdown & domain heatmap: [`LEADERBOARD_REPORT.md`](LEADERBOARD_REPORT.md).
 
 | Rank | Model | Org / Region | Params | `ArabRLVR-Test` (`160`) | `Arabic-GSM8K` (`200`) | `ArMATH` (`200`, OOD) | `Arabic_EXAMS` (`537`, OOD) | **Macro Avg** |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `humain-m3-research-preview` | HUMAIN (Saudi Arabia) | 428B MoE | 94.38% | 94.50% | 96.50% | 64.06%* | **87.36%** |
-| 2 | `QCRI/Fanar-1-9B-Instruct` | QCRI (Qatar) | 9B | 35.00% | 74.50% | 89.00% | 54.19% | **63.17%** |
-| 3 | `Qwen/Qwen2.5-7B-Instruct` | Alibaba Qwen (Global) | 7B | 32.50% | 72.50% | 92.50% | 51.02% | **62.13%** |
-| 4 | **`ALLaM-7B Cold-Start RFT`** | ArabRLVR (on ALLaM-7B) | 7B | **55.00%** | 52.50% | 77.00% | 54.56% | **59.77%** |
-| 5 | **`ALLaM-7B RFT + Online GRPO`** | ArabRLVR (on ALLaM-7B) | 7B | 53.12% (`Ar-IFEval 95%`) | 51.00% | 79.00% | 53.82% | **59.23%** |
-| 6 | **`ALLaM-7B-ArabRLVR-v1` (Soup)** | ArabRLVR (on ALLaM-7B) | 7B | 32.50% | **61.00%** | 81.00% | **55.49%** | **57.50%** |
-| 7 | `silma-ai/SILMA-9B-Instruct-v1.0` | SILMA AI (Pan-Arabic) | 9B | 17.50% | 64.00% | 90.50% | 49.53% | **55.38%** |
-| 8 | **`ALLaM-7B-Zero-GRPO`** | ArabRLVR (on ALLaM-7B) | 7B | 18.12% | 57.50% | **88.00%** | 54.75% | **54.59%** |
-| 9 | `humain-ai/ALLaM-7B-Instruct` (Base) | HUMAIN / SDAIA | 7B | 21.88% | 55.50% | 82.50% | 54.56% | **53.61%** |
-| 10 | `tiiuae/Falcon3-7B-Instruct` | TII (UAE) | 7B | 11.25% | 17.50% | 69.50% | 26.82% | **31.27%** |
+| **2 (#1 Open 7B–9B)** | **`ALLaM-7B-ArabRLVR-v2` (3-Way Soup)** | **ArabRLVR (on ALLaM-7B)** | **7B** | **51.25%** | **60.00%** | **87.00%** | **54.93%** | **63.30%** |
+| 3 | `QCRI/Fanar-1-9B-Instruct` | QCRI (Qatar) | 9B | 35.00% | 74.50% | 89.00% | 54.19% | **63.17%** |
+| 4 | **`ALLaM-7B M3-Distill RFT (v2 Pre-Soup)`** | **ArabRLVR (on ALLaM-7B)** | **7B** | **56.88%** | 59.00% | 82.00% | 53.45% | **62.83%** |
+| 5 | `Qwen/Qwen2.5-7B-Instruct` | Alibaba Qwen (Global) | 7B | 32.50% | 72.50% | 92.50% | 51.02% | **62.13%** |
+| 6 | **`ALLaM-7B Cold-Start RFT`** | ArabRLVR (on ALLaM-7B) | 7B | 55.00% | 52.50% | 77.00% | 54.56% | **59.77%** |
+| 7 | **`ALLaM-7B RFT + Online GRPO`** | ArabRLVR (on ALLaM-7B) | 7B | 53.12% (`Ar-IFEval 95%`) | 51.00% | 79.00% | 53.82% | **59.23%** |
+| 8 | **`ALLaM-7B-ArabRLVR-v1` (Soup)** | ArabRLVR (on ALLaM-7B) | 7B | 32.50% | 61.00% | 81.00% | **55.49%** | **57.50%** |
+| 9 | `silma-ai/SILMA-9B-Instruct-v1.0` | SILMA AI (Pan-Arabic) | 9B | 17.50% | 64.00% | 90.50% | 49.53% | **55.38%** |
+| 10 | **`ALLaM-7B-Zero-GRPO`** | ArabRLVR (on ALLaM-7B) | 7B | 18.12% | 57.50% | **88.00%** | 54.75% | **54.59%** |
+| 11 | `humain-ai/ALLaM-7B-Instruct` (Base) | HUMAIN / SDAIA | 7B | 21.88% | 55.50% | 82.50% | 54.56% | **53.61%** |
+| 12 | `tiiuae/Falcon3-7B-Instruct` | TII (UAE) | 7B | 11.25% | 17.50% | 69.50% | 26.82% | **31.27%** |
 
 *\*Open-weight 7B–9B models use exact next-token logprob scoring on `OALL/Arabic_EXAMS`; closed API model `humain-m3-research-preview` uses greedy generative MCQ extraction (`temp=0`). Across all 1,097 Arabic items, `humain-m3-research-preview` hit `0/1,097` guardrail blocks and averaged `7.4%` Arabic characters inside internal `reasoning_content`.*
 

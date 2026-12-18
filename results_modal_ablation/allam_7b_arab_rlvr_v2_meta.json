@@ -1,0 +1,9 @@
+{
+  "stage": "allam_7b_arab_rlvr_v2",
+  "duration_s": 1325.2,
+  "est_gpu_cost_usd": 0.7178,
+  "train_loss": 0.2949,
+  "eval_loss": 0.2671,
+  "adapter_path": "/vol/runs/allam_7b_arab_rlvr_v2_adapter",
+  "merged_path": "/vol/runs/allam_7b_arab_rlvr_v2_merged"
+}

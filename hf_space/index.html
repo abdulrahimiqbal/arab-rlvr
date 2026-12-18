@@ -273,6 +273,7 @@
       Zero LLM-as-a-Judge noise — every item is checked by exact symbolic rational arithmetic, Z3, or deterministic Arabic constraint verifiers.
     </p>
     <div class="hero-links">
+      <a href="https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2" target="_blank" rel="noopener">🏆 #1 Open 7B–9B · ALLaM-7B-ArabRLVR-v2</a>
       <a href="https://github.com/abdulrahimiqbal/arab-rlvr" target="_blank" rel="noopener">GitHub · arab-rlvr</a>
       <a href="https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v1" target="_blank" rel="noopener">Model · ALLaM-7B-ArabRLVR-v1</a>
       <a href="https://huggingface.co/Rahimiqbal/ALLaM-7B-Zero-GRPO" target="_blank" rel="noopener">Adapter · ALLaM-7B-Zero-GRPO</a>
@@ -283,24 +284,24 @@
 
   <div class="kpi-grid">
     <div class="kpi">
+      <div class="k-label">#1 Open 7B–9B Overall (n=1,097)</div>
+      <div class="k-val">63.30% Macro</div>
+      <div class="k-sub">ALLaM-7B-ArabRLVR-v2 (+9.69 pp vs Base, p=1.9e-7) · Beats Fanar-9B &amp; Qwen2.5-7B</div>
+    </div>
+    <div class="kpi">
       <div class="k-label">Frontier API Ceiling</div>
       <div class="k-val">87.36% Macro</div>
       <div class="k-sub">HUMAIN M3 Research (428B) · 0/1,097 blocks · 7.4% Arabic CoT</div>
     </div>
     <div class="kpi">
-      <div class="k-label">#1 Open 7B–9B · OALL/Arabic_EXAMS</div>
-      <div class="k-val">55.49% (298/537)</div>
-      <div class="k-sub">ALLaM-7B-ArabRLVR-v1 beats Fanar-9B, Qwen2.5-7B, SILMA-9B &amp; Falcon3</div>
-    </div>
-    <div class="kpi">
       <div class="k-label">#1 Open 7B–9B · Sovereign ArabRLVR</div>
-      <div class="k-val">55.00% (88/160)</div>
-      <div class="k-sub">ALLaM-7B RLVR beats Fanar-9B (35%) &amp; Qwen2.5-7B (32.5%) by +20 pp</div>
+      <div class="k-val">56.88% (91/160)</div>
+      <div class="k-sub">ALLaM-7B v2 beats Fanar-9B (35%) &amp; Qwen2.5-7B (32.5%) across all 8 domains</div>
     </div>
     <div class="kpi">
       <div class="k-label">7B Beats 428B · Arabic IFEval</div>
       <div class="k-val">95% vs 70%</div>
-      <div class="k-sub">ALLaM-7B RFT+GRPO beats HUMAIN M3 Research (428B) by +25 pp</div>
+      <div class="k-sub">ALLaM-7B RLVR (and 75% on v2 generalist) beats 428B M3 Research</div>
     </div>
   </div>
 
@@ -420,7 +421,7 @@
       <h2>Key Empirical Findings</h2>
       <ul class="findings-list">
         <li><strong>The Sovereign Gap Is Reasoning Post-Training, Not Pretraining Knowledge:</strong> On 100% OOD Arabic school exams (<code>OALL/Arabic_EXAMS</code>, <code>n=537</code>), Saudi Arabia's <code>ALLaM-7B</code> (<code>54.56%</code> base → <code>55.49%</code> post-RLVR) already beats Qatar's 9B <code>Fanar-1-9B</code> (<code>54.19%</code>), <code>Qwen2.5-7B</code> (<code>51.02%</code>), <code>SILMA-9B</code> (<code>49.53%</code>), and UAE's <code>Falcon3-7B</code> (<code>26.82%</code>). Qatar's <code>Fanar-1-9B</code> (<code>63.17%</code> Macro) and <code>Qwen2.5-7B</code> (<code>62.13%</code> Macro) lead Base <code>ALLaM-7B</code> (<code>53.61%</code>) specifically on multi-step math (<code>Arabic-GSM8K</code> &amp; <code>ArMATH</code>).</li>
-        <li><strong>One RLVR Pass Closes Over 60% of the Gap &amp; Wins Sovereign Saudi Reasoning:</strong> Verified post-training lifted <code>ALLaM-7B</code> from <code>53.61%</code> (#9) to <code>59.77%</code> (#4), overtaking <code>SILMA-9B</code> (<code>55.38%</code>), nearly doubling <code>Falcon3-7B</code> (<code>31.27%</code>), and beating every 7B–9B rival by <code>+20 pp</code> on unseen Sovereign Saudi <code>ArabRLVR-Test</code> (<code>55.0%</code> vs. <code>Fanar-9B</code> <code>35.0%</code> and <code>Qwen2.5-7B</code> <code>32.5%</code>).</li>
+        <li><strong>Saudi 7B Beats Qatar 9B &amp; Qwen2.5-7B via M3→ALLaM Verified Distillation + 3-Way Model Soup (<code>ALLaM-7B-ArabRLVR-v2</code>):</strong> Distilling verifier-checked full-CoT Arabic solutions from HUMAIN's own <code>humain-m3-research-preview</code> (replacing terse 245-char human annotations) and merging <code>0.60 × M3-Distill + 0.25 × Mixed-RFT + 0.15 × Pure-GRPO</code> lifted Base <code>ALLaM-7B</code> from <code>53.61%</code> (#11) to <strong><code>63.30%</code> Macro Avg (#1 Open 7B–9B overall, <code>p = 1.91e-7</code>, +67 net solved items)</strong> with <strong>zero regression on all 4 benchmarks</strong> — overtaking Qatar's 9B <code>Fanar-1-9B</code> (<code>63.17%</code>), <code>Qwen2.5-7B</code> (<code>62.13%</code>), <code>SILMA-9B</code> (<code>55.38%</code>), and UAE's <code>Falcon3-7B</code> (<code>31.27%</code>).</li>
         <li><strong>The Telegraphic-SFT CoT Compression Trap:</strong> Supervised fine-tuning on short human GSM8K answers compressed <code>ALLaM-7B</code>'s Arabic reasoning length by <strong>65%</strong> (<code>732 → 259</code> chars), lifting 1–2 step <code>ArMATH</code> (<code>+4.0 pp</code>) while hurting 5-step <code>Arabic-GSM8K</code> (<code>-7.5 pp</code>). Pure online GRPO (<code>ALLaM-7B-Zero-GRPO</code>) avoided compression completely and reached <code>88.0%</code> on OOD <code>ArMATH</code>.</li>
         <li><strong>Super-Additive Task-Arithmetic Model Soup (<code>ALLaM-7B-ArabRLVR-v1</code>):</strong> Merging <code>0.60 × Pure-GRPO + 0.40 × (RFT + GRPO)</code> beat both parent checkpoints on <code>Arabic-GSM8K</code> (<code>61.0%</code>, <code>+5.5 pp</code> over Base) and <code>OALL/Arabic_EXAMS</code> (<code>55.49%</code>, #1 open 7B–9B), with exact paired McNemar <code>p = 0.0140</code> across all 1,097 items.</li>
         <li><strong>English-Dominant Internal CoT Even at 428B:</strong> Across all 1,097 Arabic items, <code>humain-m3-research-preview</code> averaged only <code>7.4%</code> Arabic characters inside <code>reasoning_content</code>, showing major headroom for native-Arabic RLVR post-training at scale.</li>
@@ -615,8 +616,8 @@ async function init() {
 
   const defaultTraceTags = new Set([
     "humain_m3_research_preview",
-    "stage1_rft",
-    "allam_7b_arab_rlvr_soup",
+    "allam_7b_arab_rlvr_v2_3way_b",
+    "allam_7b_arab_rlvr_v2",
     "base_allam_7b",
     "fanar_1_9b",
     "qwen25_7b",

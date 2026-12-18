@@ -120,6 +120,107 @@
       }
     },
     {
+      "tag": "allam_7b_arab_rlvr_v2_3way_b",
+      "display_name": "ALLaM-7B-ArabRLVR-v2 (#1 Open 7B–9B)",
+      "org": "ArabRLVR (on HUMAIN ALLaM-7B)",
+      "region": "Saudi Arabia (Open RLVR)",
+      "params": "7B",
+      "family": "ALLaM-7B + RLVR",
+      "hf_url": "https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2",
+      "license": "Apache-2.0",
+      "arabic_exams_method": "Exact Logprob",
+      "is_ours": true,
+      "show_default": true,
+      "macro_avg": 63.3,
+      "total_passed": 671,
+      "total_items": 1097,
+      "total_pct": 61.17,
+      "arab_rlvr_pct": 51.25,
+      "arab_rlvr_passed": 82,
+      "arab_rlvr_total": 160,
+      "gsm8k_pct": 60.0,
+      "gsm8k_passed": 120,
+      "gsm8k_total": 200,
+      "armath_pct": 87.0,
+      "armath_passed": 174,
+      "armath_total": 200,
+      "exams_pct": 54.93,
+      "exams_passed": 295,
+      "exams_total": 537,
+      "by_domain": {
+        "qudrat_multi_step": {
+          "passed": 15,
+          "total": 20,
+          "pct": 75.0
+        },
+        "number_theory_mod": {
+          "passed": 2,
+          "total": 20,
+          "pct": 10.0
+        },
+        "combinatorics_prob": {
+          "passed": 4,
+          "total": 20,
+          "pct": 20.0
+        },
+        "saudi_zatca_finance": {
+          "passed": 19,
+          "total": 20,
+          "pct": 95.0
+        },
+        "saudi_labor_mirath_zakat": {
+          "passed": 11,
+          "total": 20,
+          "pct": 55.0
+        },
+        "z3_optimization": {
+          "passed": 4,
+          "total": 20,
+          "pct": 20.0
+        },
+        "arabic_orthography_abjad": {
+          "passed": 12,
+          "total": 20,
+          "pct": 60.0
+        },
+        "arabic_ifeval_constraints": {
+          "passed": 15,
+          "total": 20,
+          "pct": 75.0
+        }
+      },
+      "exams_by_subject": {
+        "الأحياء": {
+          "passed": 9,
+          "total": 35,
+          "pct": 25.71
+        },
+        "الاجتماعيات": {
+          "passed": 123,
+          "total": 272,
+          "pct": 45.22
+        },
+        "الدراسات الإسلامية": {
+          "passed": 40,
+          "total": 73,
+          "pct": 54.79
+        },
+        "العلوم": {
+          "passed": 99,
+          "total": 115,
+          "pct": 86.09
+        },
+        "الفيزياء": {
+          "passed": 24,
+          "total": 42,
+          "pct": 57.14
+        }
+      },
+      "mcnemar_vs_base_allam": "<0.0001",
+      "flips_vs_base_allam": "+116 / -49",
+      "telemetry": null
+    },
+    {
       "tag": "fanar_1_9b",
       "display_name": "Fanar-1-9B-Instruct",
       "org": "QCRI (Qatar)",
@@ -218,6 +319,107 @@
       },
       "mcnemar_vs_base_allam": "<0.0001",
       "flips_vs_base_allam": "+152 / -82",
+      "telemetry": null
+    },
+    {
+      "tag": "allam_7b_arab_rlvr_v2",
+      "display_name": "ALLaM-7B M3-Distill RFT (v2 Pre-Soup)",
+      "org": "ArabRLVR (on HUMAIN ALLaM-7B)",
+      "region": "Saudi Arabia (Open RLVR)",
+      "params": "7B",
+      "family": "ALLaM-7B + RLVR",
+      "hf_url": "https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2",
+      "license": "Apache-2.0",
+      "arabic_exams_method": "Exact Logprob",
+      "is_ours": true,
+      "show_default": true,
+      "macro_avg": 62.83,
+      "total_passed": 660,
+      "total_items": 1097,
+      "total_pct": 60.16,
+      "arab_rlvr_pct": 56.88,
+      "arab_rlvr_passed": 91,
+      "arab_rlvr_total": 160,
+      "gsm8k_pct": 59.0,
+      "gsm8k_passed": 118,
+      "gsm8k_total": 200,
+      "armath_pct": 82.0,
+      "armath_passed": 164,
+      "armath_total": 200,
+      "exams_pct": 53.45,
+      "exams_passed": 287,
+      "exams_total": 537,
+      "by_domain": {
+        "qudrat_multi_step": {
+          "passed": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "number_theory_mod": {
+          "passed": 4,
+          "total": 20,
+          "pct": 20.0
+        },
+        "combinatorics_prob": {
+          "passed": 7,
+          "total": 20,
+          "pct": 35.0
+        },
+        "saudi_zatca_finance": {
+          "passed": 17,
+          "total": 20,
+          "pct": 85.0
+        },
+        "saudi_labor_mirath_zakat": {
+          "passed": 11,
+          "total": 20,
+          "pct": 55.0
+        },
+        "z3_optimization": {
+          "passed": 6,
+          "total": 20,
+          "pct": 30.0
+        },
+        "arabic_orthography_abjad": {
+          "passed": 12,
+          "total": 20,
+          "pct": 60.0
+        },
+        "arabic_ifeval_constraints": {
+          "passed": 18,
+          "total": 20,
+          "pct": 90.0
+        }
+      },
+      "exams_by_subject": {
+        "الأحياء": {
+          "passed": 8,
+          "total": 35,
+          "pct": 22.86
+        },
+        "الاجتماعيات": {
+          "passed": 120,
+          "total": 272,
+          "pct": 44.12
+        },
+        "الدراسات الإسلامية": {
+          "passed": 40,
+          "total": 73,
+          "pct": 54.79
+        },
+        "العلوم": {
+          "passed": 98,
+          "total": 115,
+          "pct": 85.22
+        },
+        "الفيزياء": {
+          "passed": 21,
+          "total": 42,
+          "pct": 50.0
+        }
+      },
+      "mcnemar_vs_base_allam": "<0.0001",
+      "flips_vs_base_allam": "+120 / -64",
       "telemetry": null
     },
     {

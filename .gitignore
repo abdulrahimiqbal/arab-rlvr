@@ -14,3 +14,6 @@ results_modal_ablation/ckpt_*/
 results_live/traces/
 data_rlvr_train/train_v2_mixed.jsonl
 data_rlvr_train/valid_v2_mixed.jsonl
+data_rlvr_train/train_v3_m3distill.jsonl
+data_rlvr_train/valid_v3_m3distill.jsonl
+data_rlvr_train/ckpt_m3_distill_v2/

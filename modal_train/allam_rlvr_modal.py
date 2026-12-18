@@ -359,7 +359,7 @@ def eval_suite_gpu(
     return summary
 
 
-@app.function(gpu="L40S", volumes={VOL_PATH: vol}, timeout=1200)
+@app.function(gpu="L40S", volumes={VOL_PATH: vol}, timeout=1800)
 def train_stage1_rft(
     epochs: int = 3,
     lr: float = 1.2e-4,
@@ -367,6 +367,7 @@ def train_stage1_rft(
     train_file: str = "train.jsonl",
     valid_file: str = "valid.jsonl",
     run_name: str = "rft_stage1",
+    max_len: int = 1024,
 ) -> dict[str, Any]:
     """Stage 1: Assistant-only masked bf16 LoRA RFT on verified native-Arabic trajectories."""
     import torch
@@ -402,8 +403,8 @@ def train_stage1_rft(
             items.append({"input_ids": f_ids, "attention_mask": [1] * len(f_ids), "labels": labels})
         return items
 
-    train_items = _load_masked_dataset(Path("/app/data_rlvr_train") / train_file)
-    valid_items = _load_masked_dataset(Path("/app/data_rlvr_train") / valid_file)
+    train_items = _load_masked_dataset(Path("/app/data_rlvr_train") / train_file, max_len=max_len)
+    valid_items = _load_masked_dataset(Path("/app/data_rlvr_train") / valid_file, max_len=max_len)
     print(f"[{run_name}] Loaded masked datasets: train={len(train_items)}, valid={len(valid_items)}", flush=True)
 
     class ListDS(Dataset):
@@ -459,9 +460,9 @@ def train_stage1_rft(
     targs = TrainingArguments(
         output_dir=str(run_dir),
         num_train_epochs=epochs,
-        per_device_train_batch_size=4,
-        per_device_eval_batch_size=4,
-        gradient_accumulation_steps=4,
+        per_device_train_batch_size=8,
+        per_device_eval_batch_size=8,
+        gradient_accumulation_steps=2,
         learning_rate=lr,
         warmup_ratio=0.06,
         lr_scheduler_type="cosine",
@@ -814,6 +815,84 @@ def build_soup_and_eval(
     return eval_suite_gpu.local(tag=tag, model_path=str(out_merged), adapter_path=None)
 
 
+@app.function(gpu="L40S", volumes={VOL_PATH: vol}, timeout=900)
+def build_v2_soup_and_eval(
+    w_v2: float = 0.75,
+    w_grpo: float = 0.25,
+    tag: str = "allam_7b_arab_rlvr_v2_soup",
+) -> dict[str, Any]:
+    """Task-Arithmetic Model Soup: merge M3-Distill v2 + Pure-GRPO (OOD ArMATH/EXAMS champion)."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    t0 = time.perf_counter()
+    vol.reload()
+    p_v2 = "/vol/runs/allam_7b_arab_rlvr_v2_merged"
+    p_grpo = "/vol/runs/pure_grpo_from_base_merged"
+    out_merged = Path(VOL_PATH) / "runs" / f"{tag}_merged"
+
+    print(f"[V2-Soup:{tag}] Merging {w_v2}*v2_distill + {w_grpo}*Pure-GRPO...", flush=True)
+    tok = AutoTokenizer.from_pretrained(p_v2, use_fast=True)
+    m_v2 = AutoModelForCausalLM.from_pretrained(p_v2, torch_dtype=torch.bfloat16, device_map="cpu")
+    m_grpo = AutoModelForCausalLM.from_pretrained(p_grpo, torch_dtype=torch.bfloat16, device_map="cpu")
+
+    sd_v = m_v2.state_dict()
+    sd_g = m_grpo.state_dict()
+    with torch.no_grad():
+        for k in sd_v:
+            sd_v[k].mul_(w_v2).add_(sd_g[k], alpha=w_grpo)
+    del m_grpo, sd_g
+
+    out_merged.mkdir(parents=True, exist_ok=True)
+    m_v2.save_pretrained(str(out_merged), safe_serialization=True)
+    tok.save_pretrained(str(out_merged))
+    del m_v2, sd_v
+    vol.commit()
+    print(f"[V2-Soup:{tag}] Saved merged soup to {out_merged} in {time.perf_counter()-t0:.1f}s. Evaluating...", flush=True)
+
+    return eval_suite_gpu.local(tag=tag, model_path=str(out_merged), adapter_path=None)
+
+
+@app.function(gpu="L40S", volumes={VOL_PATH: vol}, timeout=900)
+def build_3way_soup_and_eval(
+    components: list[tuple[str, float]],
+    tag: str,
+) -> dict[str, Any]:
+    """General N-way Task-Arithmetic Model Soup on CPU RAM followed by full 1,097-item L40S evaluation."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    t0 = time.perf_counter()
+    vol.reload()
+    out_merged = Path(VOL_PATH) / "runs" / f"{tag}_merged"
+    print(f"[3Way-Soup:{tag}] Merging {components}...", flush=True)
+
+    p0, w0 = components[0]
+    tok = AutoTokenizer.from_pretrained(p0, use_fast=True)
+    m_acc = AutoModelForCausalLM.from_pretrained(p0, torch_dtype=torch.bfloat16, device_map="cpu")
+    sd_acc = m_acc.state_dict()
+    with torch.no_grad():
+        for k in sd_acc:
+            sd_acc[k].mul_(w0)
+
+    for p_i, w_i in components[1:]:
+        m_i = AutoModelForCausalLM.from_pretrained(p_i, torch_dtype=torch.bfloat16, device_map="cpu")
+        sd_i = m_i.state_dict()
+        with torch.no_grad():
+            for k in sd_acc:
+                sd_acc[k].add_(sd_i[k], alpha=w_i)
+        del m_i, sd_i
+
+    out_merged.mkdir(parents=True, exist_ok=True)
+    m_acc.save_pretrained(str(out_merged), safe_serialization=True)
+    tok.save_pretrained(str(out_merged))
+    del m_acc, sd_acc
+    vol.commit()
+    print(f"[3Way-Soup:{tag}] Saved merged soup to {out_merged} in {time.perf_counter()-t0:.1f}s. Evaluating...", flush=True)
+
+    return eval_suite_gpu.local(tag=tag, model_path=str(out_merged), adapter_path=None)
+
+
 @app.local_entrypoint()
 def main(mode: str = "full"):
     """Run modes: 'base_eval' | 'stage1' | 'stage2' | 'full'."""
@@ -929,6 +1008,92 @@ def main(mode: str = "full"):
             print(
                 f"RIVAL [{tag}] DONE ({res['duration_s']}s, ~${res['est_gpu_cost_usd']}): "
                 f"ArabRLVR={b['arab_rlvr_test']['pct']}% | GSM8K={b['arabic_gsm8k_verified']['pct']}% | "
+                f"ArMATH={b['armath_test']['pct']}% | EXAMS={b['arabic_exams']['pct']}%",
+                flush=True,
+            )
+
+    if mode == "v2_distill":
+        print("\n=== [V2-DISTILL] M3-VERIFIED FULL-CoT RLVR DISTILLATION ON ALLaM-7B (r=32, lr=9e-5, 2 ep) ===", flush=True)
+        meta = train_stage1_rft.remote(
+            epochs=2,
+            lr=9.0e-5,
+            lora_r=32,
+            train_file="train_v3_m3distill.jsonl",
+            valid_file="valid_v3_m3distill.jsonl",
+            run_name="allam_7b_arab_rlvr_v2",
+            max_len=1280,
+        )
+        (local_out / "allam_7b_arab_rlvr_v2_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        print("\n=== [V2-DISTILL EVAL] FULL 1,097-ITEM ZERO-LEAKAGE EVAL ===", flush=True)
+        res = eval_suite_gpu.remote(
+            tag="allam_7b_arab_rlvr_v2",
+            model_path=meta["merged_path"],
+            adapter_path=None,
+            gen_batch_size=32,
+            ephemeral_hf_cache=False,
+        )
+        (local_out / "summary_allam_7b_arab_rlvr_v2.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        b = res["benchmarks"]
+        macro = round((b["arab_rlvr_test"]["pct"] + b["arabic_gsm8k_verified"]["pct"] + b["armath_test"]["pct"] + b["arabic_exams"]["pct"]) / 4.0, 2)
+        print(
+            f"ALLaM-7B-ArabRLVR-v2 DONE ({res['duration_s']}s, ~${res['est_gpu_cost_usd']}): "
+            f"Macro={macro}% | ArabRLVR={b['arab_rlvr_test']['pct']}% | GSM8K={b['arabic_gsm8k_verified']['pct']}% | "
+            f"ArMATH={b['armath_test']['pct']}% | EXAMS={b['arabic_exams']['pct']}%",
+            flush=True,
+        )
+
+    if mode == "v2_soup":
+        candidates = [
+            ("allam_7b_arab_rlvr_v2_soup_70_30", 0.70, 0.30),
+            ("allam_7b_arab_rlvr_v2_soup_82_18", 0.82, 0.18),
+        ]
+        print(f"\n=== [V2-SOUP] Spawning {len(candidates)} parallel v2 + Pure-GRPO Task-Arithmetic Soups ===", flush=True)
+        handles = [
+            (tag, build_v2_soup_and_eval.spawn(w_v2=wv, w_grpo=wg, tag=tag))
+            for tag, wv, wg in candidates
+        ]
+        for tag, call in handles:
+            res = call.get()
+            (local_out / f"summary_{tag}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+            b = res["benchmarks"]
+            macro = round((b["arab_rlvr_test"]["pct"] + b["arabic_gsm8k_verified"]["pct"] + b["armath_test"]["pct"] + b["arabic_exams"]["pct"]) / 4.0, 2)
+            print(
+                f"V2-SOUP [{tag}] DONE ({res['duration_s']}s, ~${res['est_gpu_cost_usd']}): "
+                f"Macro={macro}% | ArabRLVR={b['arab_rlvr_test']['pct']}% | GSM8K={b['arabic_gsm8k_verified']['pct']}% | "
+                f"ArMATH={b['armath_test']['pct']}% | EXAMS={b['arabic_exams']['pct']}%",
+                flush=True,
+            )
+
+    if mode == "v2_3way_soup":
+        candidates = [
+            (
+                "allam_7b_arab_rlvr_v2_3way_a",
+                [
+                    ("/vol/runs/allam_7b_arab_rlvr_v2_merged", 0.55),
+                    ("/vol/runs/rft_v1_plus_grpo_merged", 0.25),
+                    ("/vol/runs/pure_grpo_from_base_merged", 0.20),
+                ],
+            ),
+            (
+                "allam_7b_arab_rlvr_v2_3way_b",
+                [
+                    ("/vol/runs/allam_7b_arab_rlvr_v2_merged", 0.60),
+                    ("/vol/runs/rft_v2_mixed_merged", 0.25),
+                    ("/vol/runs/pure_grpo_from_base_merged", 0.15),
+                ],
+            ),
+        ]
+        print(f"\n=== [V2-3WAY-SOUP] Spawning {len(candidates)} parallel 3-way Model Soups ===", flush=True)
+        handles = [(tag, build_3way_soup_and_eval.spawn(components=comps, tag=tag)) for tag, comps in candidates]
+        for tag, call in handles:
+            res = call.get()
+            (local_out / f"summary_{tag}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+            b = res["benchmarks"]
+            macro = round((b["arab_rlvr_test"]["pct"] + b["arabic_gsm8k_verified"]["pct"] + b["armath_test"]["pct"] + b["arabic_exams"]["pct"]) / 4.0, 2)
+            print(
+                f"3WAY-SOUP [{tag}] DONE ({res['duration_s']}s, ~${res['est_gpu_cost_usd']}): "
+                f"Macro={macro}% | ArabRLVR={b['arab_rlvr_test']['pct']}% | GSM8K={b['arabic_gsm8k_verified']['pct']}% | "
                 f"ArMATH={b['armath_test']['pct']}% | EXAMS={b['arabic_exams']['pct']}%",
                 flush=True,
             )

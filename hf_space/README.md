@@ -9,6 +9,7 @@ pinned: false
 license: apache-2.0
 models:
   - humain-ai/ALLaM-7B-Instruct-preview
+  - Rahimiqbal/ALLaM-7B-ArabRLVR-v2
   - Rahimiqbal/ALLaM-7B-ArabRLVR-v1
   - Rahimiqbal/ALLaM-7B-Zero-GRPO
   - tiiuae/Falcon3-7B-Instruct
@@ -28,7 +29,7 @@ tags:
   - reasoning
   - allam
   - saudi
-short_description: 1,097-item Arabic & Saudi RLVR benchmark (10 LLMs)
+short_description: 1,097-item Arabic & Saudi RLVR benchmark (12 LLMs)
 ---
 
 # Sovereign Arabic RLVR Leaderboard
@@ -43,6 +44,7 @@ Open, deterministic, zero-leakage evaluation of sovereign GCC and global languag
 All scoring uses exact symbolic/rational verification (`fractions.Fraction` + Z3 + deterministic constraint verifiers) — **zero LLM-as-a-Judge noise**.
 
 - Code, Verifiers & Reproducible Pipeline: https://github.com/abdulrahimiqbal/arab-rlvr
+- **#1 Open 7B–9B Model (`ALLaM-7B-ArabRLVR-v2`, `63.30%` Macro):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2
 - Post-Trained Model (`ALLaM-7B-ArabRLVR-v1`): https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v1
 - Pure Online GRPO Adapter (`ALLaM-7B-Zero-GRPO`): https://huggingface.co/Rahimiqbal/ALLaM-7B-Zero-GRPO
 - Verified Dataset (`ArabRLVR-1K`): https://huggingface.co/datasets/Rahimiqbal/ArabRLVR-1K
