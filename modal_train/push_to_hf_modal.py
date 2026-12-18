@@ -243,7 +243,7 @@ Post-trained from [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co
 
 `ALLaM-7B-ArabRLVR-v2` combines **verifier-filtered native-Arabic M3→ALLaM full-CoT distillation** (`2,733` strictly `reward == 1.0` episodes, zero test overlap) with **Pure On-Policy GRPO** (`ALLaM-7B-Zero-GRPO`) and **Mixed RFT** via a 3-way Task-Arithmetic Model Soup (`0.60` M3-Distill + `0.25` Mixed-RFT + `0.15` Pure-GRPO).
 
-Across **1,097 strictly zero-leakage test items**, `ALLaM-7B-ArabRLVR-v2` lifts Base `ALLaM-7B` by **+9.69 pp Macro Avg** (`53.61% → 63.30%`, **+67 net solved items**, exact two-sided McNemar **`p = 1.91e-7`**) with **zero regression on any benchmark**, becoming the **#1 open 7B–9B model on the Sovereign Arabic RLVR Leaderboard** — ahead of `QCRI/Fanar-1-9B-Instruct`, `Qwen/Qwen2.5-7B-Instruct`, `silma-ai/SILMA-9B-Instruct-v1.0`, and `tiiuae/Falcon3-7B-Instruct`.
+Across **1,097 strictly zero-leakage test items**, `ALLaM-7B-ArabRLVR-v2` lifts Base `ALLaM-7B` by **+9.69 pp Macro Avg** (`53.61% → 63.30%`, **+67 net solved items**, exact two-sided McNemar **`p = 1.91e-7`**) with **zero regression on any benchmark**, becoming the **#1 open 7B–9B model on the Sovereign Arabic RLVR Leaderboard** — ahead of `QCRI/Fanar-1-9B-Instruct`, `Qwen/Qwen2.5-7B-Instruct`, and `silma-ai/SILMA-9B-Instruct-v1.0`.
 
 - **Live Interactive 11-Model Leaderboard & Trace Explorer:** https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard
 - **Code, Procedural Gym & Exact Verifiers:** https://github.com/abdulrahimiqbal/arab-rlvr
@@ -260,7 +260,6 @@ Across **1,097 strictly zero-leakage test items**, `ALLaM-7B-ArabRLVR-v2` lifts 
 | 4 | `Qwen/Qwen2.5-7B-Instruct` | 7B | 32.50% | 72.50% | 92.50% | 51.02% | **62.13%** | 59.80% |
 | 5 | `silma-ai/SILMA-9B-Instruct-v1.0` | 9B | 17.50% | 64.00% | 90.50% | 49.53% | **55.38%** | 54.97% |
 | 6 | `humain-ai/ALLaM-7B-Instruct` (Base) | 7B | 21.88% | 55.50% | 82.50% | 54.56% | **53.61%** | 55.06% |
-| 7 | `tiiuae/Falcon3-7B-Instruct` | 7B | 11.25% | 17.50% | 69.50% | 26.82% | **31.27%** | 30.63% |
 
 *\*Open-weight 7B–9B models use exact next-token logprob scoring on `OALL/Arabic_EXAMS`; closed API `humain-m3-research-preview` uses greedy generative MCQ extraction (`temp=0`).*
 

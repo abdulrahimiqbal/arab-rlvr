@@ -22,7 +22,6 @@ Live interactive leaderboard & failure-trace explorer: https://huggingface.co/sp
 | 9 | SILMA-9B-Instruct-v1.0 | SILMA AI (Pan-Arabic) | 9B | 17.50% (28/160) | 64.00% (128/200) | 90.50% (181/200) | 49.53% (266/537) | **55.38%** | 54.97% (603/1097) | `1.0000` (+127 / -128) |
 | 10 | **ALLaM-7B-Zero-GRPO (Pure Online GRPO)** | ArabRLVR (on HUMAIN ALLaM-7B) | 7B | 18.12% (29/160) | 57.50% (115/200) | 88.00% (176/200) | 54.75% (294/537) | **54.59%** | 55.97% (614/1097) | `0.3584` (+53 / -43) |
 | 11 | ALLaM-7B-Instruct-preview (Base) | HUMAIN / SDAIA (Saudi Arabia) | 7B | 21.88% (35/160) | 55.50% (111/200) | 82.50% (165/200) | 54.56% (293/537) | **53.61%** | 55.06% (604/1097) | `—` (—) |
-| 12 | Falcon3-7B-Instruct | TII (UAE / Abu Dhabi) | 7B | 11.25% (18/160) | 17.50% (35/200) | 69.50% (139/200) | 26.82% (144/537) | **31.27%** | 30.63% (336/1097) | `<0.0001` (+89 / -357) |
 
 *Note: `humain-m3-research-preview` (`428B` MoE) is evaluated via the HUMAIN Node API (`temperature=0.0`), which does not expose token logprobs; its `OALL/Arabic_EXAMS` score reflects greedy generative MCQ extraction, whereas all open-weight 7B-9B models use exact next-token logprob scoring.*
 
@@ -41,7 +40,6 @@ Live interactive leaderboard & failure-trace explorer: https://huggingface.co/sp
 | SILMA-9B-Instruct-v1.0 | 65% | 5% | 0% | 65% | 0% | 0% | 0% | 5% | **17.50%** |
 | **ALLaM-7B-Zero-GRPO (Pure Online GRPO)** | 40% | 0% | 0% | 40% | 10% | 0% | 0% | 55% | **18.12%** |
 | ALLaM-7B-Instruct-preview (Base) | 50% | 5% | 0% | 55% | 0% | 5% | 0% | 60% | **21.88%** |
-| Falcon3-7B-Instruct | 35% | 0% | 0% | 5% | 0% | 0% | 0% | 50% | **11.25%** |
 
 ## 3. `humain-m3-research-preview` (428B MoE) Telemetry Across All 1,097 Arabic Items
 

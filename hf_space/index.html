@@ -366,7 +366,7 @@
         </table>
       </div>
       <p class="note">
-        Notice that <strong>Base ALLaM-7B, Qwen2.5-7B, SILMA-9B, and Falcon3-7B all score 0%</strong> on unseen procedural Saudi Labor Law Art. 84–85 / Mirath / Zakat (Fanar-9B scores 5%), whereas RLVR post-training lifts 7B ALLaM to <strong>55%</strong> and beats 428B M3 Research on Arabic IFEval (<strong>95% vs. 70%</strong>).
+        Notice that <strong>Base ALLaM-7B, Qwen2.5-7B, and SILMA-9B all score 0%</strong> on unseen procedural Saudi Labor Law Art. 84–85 / Mirath / Zakat (Fanar-9B scores 5%), whereas RLVR post-training lifts 7B ALLaM to <strong>55%</strong> and beats 428B M3 Research on Arabic IFEval (<strong>95% vs. 70%</strong>).
       </p>
     </div>
   </div>
@@ -420,8 +420,8 @@
     <div class="card">
       <h2>Key Empirical Findings</h2>
       <ul class="findings-list">
-        <li><strong>The Sovereign Gap Is Reasoning Post-Training, Not Pretraining Knowledge:</strong> On 100% OOD Arabic school exams (<code>OALL/Arabic_EXAMS</code>, <code>n=537</code>), Saudi Arabia's <code>ALLaM-7B</code> (<code>54.56%</code> base → <code>55.49%</code> post-RLVR) already beats Qatar's 9B <code>Fanar-1-9B</code> (<code>54.19%</code>), <code>Qwen2.5-7B</code> (<code>51.02%</code>), <code>SILMA-9B</code> (<code>49.53%</code>), and UAE's <code>Falcon3-7B</code> (<code>26.82%</code>). Qatar's <code>Fanar-1-9B</code> (<code>63.17%</code> Macro) and <code>Qwen2.5-7B</code> (<code>62.13%</code> Macro) lead Base <code>ALLaM-7B</code> (<code>53.61%</code>) specifically on multi-step math (<code>Arabic-GSM8K</code> &amp; <code>ArMATH</code>).</li>
-        <li><strong>Saudi 7B Beats Qatar 9B &amp; Qwen2.5-7B via M3→ALLaM Verified Distillation + 3-Way Model Soup (<code>ALLaM-7B-ArabRLVR-v2</code>):</strong> Distilling verifier-checked full-CoT Arabic solutions from HUMAIN's own <code>humain-m3-research-preview</code> (replacing terse 245-char human annotations) and merging <code>0.60 × M3-Distill + 0.25 × Mixed-RFT + 0.15 × Pure-GRPO</code> lifted Base <code>ALLaM-7B</code> from <code>53.61%</code> (#11) to <strong><code>63.30%</code> Macro Avg (#1 Open 7B–9B overall, <code>p = 1.91e-7</code>, +67 net solved items)</strong> with <strong>zero regression on all 4 benchmarks</strong> — overtaking Qatar's 9B <code>Fanar-1-9B</code> (<code>63.17%</code>), <code>Qwen2.5-7B</code> (<code>62.13%</code>), <code>SILMA-9B</code> (<code>55.38%</code>), and UAE's <code>Falcon3-7B</code> (<code>31.27%</code>).</li>
+        <li><strong>The Sovereign Gap Is Reasoning Post-Training, Not Pretraining Knowledge:</strong> On 100% OOD Arabic school exams (<code>OALL/Arabic_EXAMS</code>, <code>n=537</code>), Saudi Arabia's <code>ALLaM-7B</code> (<code>54.56%</code> base → <code>55.49%</code> post-RLVR) already beats Qatar's 9B <code>Fanar-1-9B</code> (<code>54.19%</code>), <code>Qwen2.5-7B</code> (<code>51.02%</code>), and <code>SILMA-9B</code> (<code>49.53%</code>). Qatar's <code>Fanar-1-9B</code> (<code>63.17%</code> Macro) and <code>Qwen2.5-7B</code> (<code>62.13%</code> Macro) lead Base <code>ALLaM-7B</code> (<code>53.61%</code>) specifically on multi-step math (<code>Arabic-GSM8K</code> &amp; <code>ArMATH</code>).</li>
+        <li><strong>Saudi 7B Beats Qatar 9B &amp; Qwen2.5-7B via M3→ALLaM Verified Distillation + 3-Way Model Soup (<code>ALLaM-7B-ArabRLVR-v2</code>):</strong> Distilling verifier-checked full-CoT Arabic solutions from HUMAIN's own <code>humain-m3-research-preview</code> (replacing terse 245-char human annotations) and merging <code>0.60 × M3-Distill + 0.25 × Mixed-RFT + 0.15 × Pure-GRPO</code> lifted Base <code>ALLaM-7B</code> from <code>53.61%</code> (#11) to <strong><code>63.30%</code> Macro Avg (#1 Open 7B–9B overall, <code>p = 1.91e-7</code>, +67 net solved items)</strong> with <strong>zero regression on all 4 benchmarks</strong> — overtaking Qatar's 9B <code>Fanar-1-9B</code> (<code>63.17%</code>), <code>Qwen2.5-7B</code> (<code>62.13%</code>), and <code>SILMA-9B</code> (<code>55.38%</code>).</li>
         <li><strong>The Telegraphic-SFT CoT Compression Trap:</strong> Supervised fine-tuning on short human GSM8K answers compressed <code>ALLaM-7B</code>'s Arabic reasoning length by <strong>65%</strong> (<code>732 → 259</code> chars), lifting 1–2 step <code>ArMATH</code> (<code>+4.0 pp</code>) while hurting 5-step <code>Arabic-GSM8K</code> (<code>-7.5 pp</code>). Pure online GRPO (<code>ALLaM-7B-Zero-GRPO</code>) avoided compression completely and reached <code>88.0%</code> on OOD <code>ArMATH</code>.</li>
         <li><strong>Super-Additive Task-Arithmetic Model Soup (<code>ALLaM-7B-ArabRLVR-v1</code>):</strong> Merging <code>0.60 × Pure-GRPO + 0.40 × (RFT + GRPO)</code> beat both parent checkpoints on <code>Arabic-GSM8K</code> (<code>61.0%</code>, <code>+5.5 pp</code> over Base) and <code>OALL/Arabic_EXAMS</code> (<code>55.49%</code>, #1 open 7B–9B), with exact paired McNemar <code>p = 0.0140</code> across all 1,097 items.</li>
         <li><strong>English-Dominant Internal CoT Even at 428B:</strong> Across all 1,097 Arabic items, <code>humain-m3-research-preview</code> averaged only <code>7.4%</code> Arabic characters inside <code>reasoning_content</code>, showing major headroom for native-Arabic RLVR post-training at scale.</li>
@@ -622,7 +622,6 @@ async function init() {
     "fanar_1_9b",
     "qwen25_7b",
     "silma_9b",
-    "falcon3_7b",
   ]);
   DATA.models.forEach(m => { if (defaultTraceTags.has(m.tag)) selectedTraceModels.add(m.display_name); });
   const mc = document.getElementById("trace-model-checks");

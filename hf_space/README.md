@@ -12,7 +12,6 @@ models:
   - Rahimiqbal/ALLaM-7B-ArabRLVR-v2
   - Rahimiqbal/ALLaM-7B-ArabRLVR-v1
   - Rahimiqbal/ALLaM-7B-Zero-GRPO
-  - tiiuae/Falcon3-7B-Instruct
   - QCRI/Fanar-1-9B-Instruct
   - silma-ai/SILMA-9B-Instruct-v1.0
   - Qwen/Qwen2.5-7B-Instruct
@@ -29,7 +28,7 @@ tags:
   - reasoning
   - allam
   - saudi
-short_description: 1,097-item Arabic & Saudi RLVR benchmark (12 LLMs)
+short_description: 1,097-item Arabic & Saudi RLVR benchmark (11 LLMs)
 ---
 
 # Sovereign Arabic RLVR Leaderboard

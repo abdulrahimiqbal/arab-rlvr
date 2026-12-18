@@ -3,7 +3,7 @@
 **An 8-domain zero-contamination procedural Arabic & Sovereign Saudi RLVR environment (`Z3 SMT`, `Lean 4.36.0`, exact zero-float `fractions.Fraction`, and deterministic `Ar-IFEval` verifiers), paired with a reproducible six-way RFT + Online GRPO + Model Soup post-training ablation on HUMAIN's [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) and live diagnostics on `humain-m3-preview` / `humain-m3-research-preview`.**
 
 - **🏆 #1 Open 7B–9B Model (`ALLaM-7B-ArabRLVR-v2`, `63.30%` Macro, `p = 1.91e-7`):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2
-- **Live 12-Model Leaderboard & Side-by-Side Trace Explorer (HF Space):** https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard
+- **Live 11-Model Leaderboard & Side-by-Side Trace Explorer (HF Space):** https://huggingface.co/spaces/Rahimiqbal/Sovereign-Arabic-RLVR-Leaderboard
 - **Post-Trained Model v1 (`55.49%` OALL/Arabic_EXAMS):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v1
 - **Pure Zero-SFT GRPO Adapter (`88.0%` `ArMATH` OOD):** https://huggingface.co/Rahimiqbal/ALLaM-7B-Zero-GRPO
 - **Verifier-Checked Dataset (`1,180` episodes):** https://huggingface.co/datasets/Rahimiqbal/ArabRLVR-1K
@@ -30,7 +30,6 @@ Full breakdown & domain heatmap: [`LEADERBOARD_REPORT.md`](LEADERBOARD_REPORT.md
 | 9 | `silma-ai/SILMA-9B-Instruct-v1.0` | SILMA AI (Pan-Arabic) | 9B | 17.50% | 64.00% | 90.50% | 49.53% | **55.38%** |
 | 10 | **`ALLaM-7B-Zero-GRPO`** | ArabRLVR (on ALLaM-7B) | 7B | 18.12% | 57.50% | **88.00%** | 54.75% | **54.59%** |
 | 11 | `humain-ai/ALLaM-7B-Instruct` (Base) | HUMAIN / SDAIA | 7B | 21.88% | 55.50% | 82.50% | 54.56% | **53.61%** |
-| 12 | `tiiuae/Falcon3-7B-Instruct` | TII (UAE) | 7B | 11.25% | 17.50% | 69.50% | 26.82% | **31.27%** |
 
 *\*Open-weight 7B–9B models use exact next-token logprob scoring on `OALL/Arabic_EXAMS`; closed API model `humain-m3-research-preview` uses greedy generative MCQ extraction (`temp=0`). Across all 1,097 Arabic items, `humain-m3-research-preview` hit `0/1,097` guardrail blocks and averaged `7.4%` Arabic characters inside internal `reasoning_content`.*
 
