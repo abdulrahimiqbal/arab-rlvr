@@ -57,10 +57,31 @@ def _setup_sys_path() -> None:
         sys.path.insert(0, "/app")
 
 
+def _resolve_eos_token_ids(model, tok) -> list[int]:
+    """Collect model + turn-end EOS token IDs so Gemma-2 (<end_of_turn>), Qwen (<|im_end|>), Falcon, and ALLaM all stop cleanly."""
+    eos_ids: list[int] = []
+    gen_eos = getattr(getattr(model, "generation_config", None), "eos_token_id", None)
+    for cand in (gen_eos, tok.eos_token_id):
+        if isinstance(cand, int) and cand >= 0:
+            eos_ids.append(cand)
+        elif isinstance(cand, (list, tuple)):
+            eos_ids.extend(int(x) for x in cand if isinstance(x, int) and x >= 0)
+    for special in ("<end_of_turn>", "<|im_end|>", "<|eot_id|>", "<|endoftext|>"):
+        sid = tok.convert_tokens_to_ids(special)
+        if isinstance(sid, int) and sid >= 0 and sid != tok.unk_token_id:
+            eos_ids.append(sid)
+    return sorted(set(eos_ids)) or ([int(tok.eos_token_id)] if tok.eos_token_id is not None else [])
+
+
 def _load_model_and_tok(model_path: str, adapter_path: str | None = None):
     import torch
     from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+
+    cfg = AutoConfig.from_pretrained(model_path)
+    model_type = str(getattr(cfg, "model_type", "") or "").lower()
+    # Gemma-2 uses attention logit softcapping; eager attention avoids sdpa mismatch on transformers==4.47.1
+    attn_impl = "eager" if "gemma2" in model_type else "sdpa"
 
     tok = AutoTokenizer.from_pretrained(model_path, use_fast=True)
     if tok.pad_token is None:
@@ -69,7 +90,7 @@ def _load_model_and_tok(model_path: str, adapter_path: str | None = None):
         model_path,
         torch_dtype=torch.bfloat16,
         device_map="cuda",
-        attn_implementation="sdpa",
+        attn_implementation=attn_impl,
     )
     if adapter_path:
         model = PeftModel.from_pretrained(model, adapter_path)
@@ -88,6 +109,7 @@ def _batched_generate(
     import torch
 
     tok.padding_side = "left"
+    eos_ids = _resolve_eos_token_ids(model, tok)
     formatted = [
         tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False, add_generation_prompt=True)
         for p in user_prompts
@@ -110,7 +132,7 @@ def _batched_generate(
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
                 pad_token_id=tok.pad_token_id,
-                eos_token_id=tok.eos_token_id,
+                eos_token_id=eos_ids if len(eos_ids) > 1 else (eos_ids[0] if eos_ids else tok.eos_token_id),
             )
         for row in gen:
             text = tok.decode(row[in_len:], skip_special_tokens=True).strip()
@@ -139,7 +161,9 @@ def _score_arabic_exams_logprob(model, tok, items: list[dict[str, Any]], batch_s
             f"A) {item['A']}\nB) {item['B']}\nC) {item['C']}\nD) {item['D']}\n"
             "أجب بحرف الخيار الصحيح فقط (A أو B أو C أو D):"
         )
-        p = tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True) + " "
+        p = tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True)
+        if not p.endswith(("\n", " ")):
+            p = p + " "
         prompts.append(p)
 
     rows = []
@@ -169,16 +193,27 @@ def _pct(ok: int, n: int) -> float:
     return round(100.0 * ok / n, 2) if n else 0.0
 
 
-@app.function(gpu="L40S", volumes={VOL_PATH: vol}, timeout=900)
-def eval_suite_gpu(tag: str, model_path: str = BASE_MODEL_ID, adapter_path: str | None = None) -> dict[str, Any]:
+@app.function(gpu="L40S", volumes={VOL_PATH: vol}, timeout=1200)
+def eval_suite_gpu(
+    tag: str,
+    model_path: str = BASE_MODEL_ID,
+    adapter_path: str | None = None,
+    gen_batch_size: int = 32,
+    ephemeral_hf_cache: bool = False,
+) -> dict[str, Any]:
     """Evaluate a checkpoint across all 1,097 zero-leakage Arabic test questions on L40S GPU."""
     _setup_sys_path()
     from arab_rlvr.gym import DOMAINS, Episode, verify_episode
     from arab_rlvr.verifiers import verify_exact_rational
 
     t0 = time.perf_counter()
+    if ephemeral_hf_cache:
+        # Keep rival model downloads on fast container NVMe so vol.commit() only writes tiny JSON results.
+        os.environ["HF_HOME"] = "/tmp/hf_cache"
+        os.environ["HUGGINGFACE_HUB_CACHE"] = "/tmp/hf_cache/hub"
+        os.environ["TRANSFORMERS_CACHE"] = "/tmp/hf_cache/hub"
     vol.reload()
-    print(f"[Eval:{tag}] Loading model={model_path} adapter={adapter_path}", flush=True)
+    print(f"[Eval:{tag}] Loading model={model_path} adapter={adapter_path} batch={gen_batch_size}", flush=True)
     model, tok = _load_model_and_tok(model_path, adapter_path)
 
     eval_dir = Path("/app/data_eval_suite")
@@ -189,13 +224,13 @@ def eval_suite_gpu(tag: str, model_path: str = BASE_MODEL_ID, adapter_path: str 
 
     # 1. OALL/Arabic_EXAMS (all 537 official test rows)
     t1 = time.perf_counter()
-    exams_rows = _score_arabic_exams_logprob(model, tok, exams_items, batch_size=16)
+    exams_rows = _score_arabic_exams_logprob(model, tok, exams_items, batch_size=min(16, gen_batch_size))
     exams_ok = sum(1 for r in exams_rows if r["passed"])
     print(f"[Eval:{tag}] 1/4 OALL/Arabic_EXAMS: {exams_ok}/{len(exams_rows)} ({_pct(exams_ok, len(exams_rows))}%) in {time.perf_counter()-t1:.1f}s", flush=True)
 
     # 2. Held-out procedural ArabRLVR-Test (160 episodes across 8 domains)
     t2 = time.perf_counter()
-    rlvr_outs = _batched_generate(model, tok, [x["prompt"] for x in rlvr_items], batch_size=32, max_new_tokens=448)
+    rlvr_outs = _batched_generate(model, tok, [x["prompt"] for x in rlvr_items], batch_size=gen_batch_size, max_new_tokens=448)
     rlvr_rows = []
     by_dom: dict[str, list[bool]] = {d: [] for d in DOMAINS}
     for item, out in zip(rlvr_items, rlvr_outs):
@@ -221,7 +256,7 @@ def eval_suite_gpu(tag: str, model_path: str = BASE_MODEL_ID, adapter_path: str 
         f"{x['question']}\nوضح خطوات الحل بالعربية خطوة بخطوة ثم اختم السطر الأخير بـ `FINAL_ANSWER: <number>`."
         for x in gsm_items
     ]
-    gsm_outs = _batched_generate(model, tok, gsm_prompts, batch_size=32, max_new_tokens=448)
+    gsm_outs = _batched_generate(model, tok, gsm_prompts, batch_size=gen_batch_size, max_new_tokens=448)
     gsm_rows = []
     for item, out in zip(gsm_items, gsm_outs):
         vr = verify_exact_rational(out, item["expected"])
@@ -243,7 +278,7 @@ def eval_suite_gpu(tag: str, model_path: str = BASE_MODEL_ID, adapter_path: str 
         f"{x['question']}\nوضح خطوات الحل بالعربية بإيجاز ثم اختم السطر الأخير بـ `FINAL_ANSWER: <number>`."
         for x in armath_items
     ]
-    armath_outs = _batched_generate(model, tok, armath_prompts, batch_size=32, max_new_tokens=320)
+    armath_outs = _batched_generate(model, tok, armath_prompts, batch_size=gen_batch_size, max_new_tokens=320)
     armath_rows = []
     for item, out in zip(armath_items, armath_outs):
         vr = verify_exact_rational(out, item["expected"])
@@ -865,3 +900,35 @@ def main(mode: str = "full"):
         g2_sum = eval_suite_gpu.remote(tag="rft_v1_plus_grpo", model_path=g2_meta["final_merged_path"], adapter_path=None)
         (local_out / "summary_rft_v1_plus_grpo.json").write_text(json.dumps(g2_sum, ensure_ascii=False, indent=2), encoding="utf-8")
         print("RFT+GRPO SUMMARY:", json.dumps(g2_sum["benchmarks"], ensure_ascii=False), flush=True)
+
+    if mode == "eval_rivals":
+        rivals = [
+            ("falcon3_7b", "tiiuae/Falcon3-7B-Instruct", 32),
+            ("fanar_1_9b", "QCRI/Fanar-1-9B-Instruct", 16),
+            ("silma_9b", "silma-ai/SILMA-9B-Instruct-v1.0", 16),
+            ("qwen25_7b", "Qwen/Qwen2.5-7B-Instruct", 32),
+        ]
+        print(f"\n=== [EVAL RIVALS] Spawning {len(rivals)} concurrent L40S 1,097-item evaluations ===", flush=True)
+        handles = [
+            (
+                tag,
+                eval_suite_gpu.spawn(
+                    tag=tag,
+                    model_path=model_id,
+                    adapter_path=None,
+                    gen_batch_size=bs,
+                    ephemeral_hf_cache=True,
+                ),
+            )
+            for tag, model_id, bs in rivals
+        ]
+        for tag, call in handles:
+            res = call.get()
+            (local_out / f"summary_{tag}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+            b = res["benchmarks"]
+            print(
+                f"RIVAL [{tag}] DONE ({res['duration_s']}s, ~${res['est_gpu_cost_usd']}): "
+                f"ArabRLVR={b['arab_rlvr_test']['pct']}% | GSM8K={b['arabic_gsm8k_verified']['pct']}% | "
+                f"ArMATH={b['armath_test']['pct']}% | EXAMS={b['arabic_exams']['pct']}%",
+                flush=True,
+            )

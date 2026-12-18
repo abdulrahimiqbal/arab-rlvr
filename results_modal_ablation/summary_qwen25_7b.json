@@ -1,0 +1,99 @@
+{
+  "tag": "qwen25_7b",
+  "timestamp_utc": "2026-12-18T15:01:29.064596+00:00",
+  "model_path": "Qwen/Qwen2.5-7B-Instruct",
+  "adapter_path": null,
+  "duration_s": 361.0,
+  "est_gpu_cost_usd": 0.1955,
+  "benchmarks": {
+    "arab_rlvr_test": {
+      "passed": 52,
+      "total": 160,
+      "pct": 32.5,
+      "by_domain": {
+        "qudrat_multi_step": {
+          "passed": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "number_theory_mod": {
+          "passed": 0,
+          "total": 20,
+          "pct": 0.0
+        },
+        "combinatorics_prob": {
+          "passed": 3,
+          "total": 20,
+          "pct": 15.0
+        },
+        "saudi_zatca_finance": {
+          "passed": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "saudi_labor_mirath_zakat": {
+          "passed": 0,
+          "total": 20,
+          "pct": 0.0
+        },
+        "z3_optimization": {
+          "passed": 4,
+          "total": 20,
+          "pct": 20.0
+        },
+        "arabic_orthography_abjad": {
+          "passed": 2,
+          "total": 20,
+          "pct": 10.0
+        },
+        "arabic_ifeval_constraints": {
+          "passed": 11,
+          "total": 20,
+          "pct": 55.0
+        }
+      }
+    },
+    "arabic_gsm8k_verified": {
+      "passed": 145,
+      "total": 200,
+      "pct": 72.5
+    },
+    "armath_test": {
+      "passed": 185,
+      "total": 200,
+      "pct": 92.5
+    },
+    "arabic_exams": {
+      "passed": 274,
+      "total": 537,
+      "pct": 51.02,
+      "by_subject": {
+        "الأحياء": {
+          "passed": 12,
+          "total": 35,
+          "pct": 34.29
+        },
+        "الاجتماعيات": {
+          "passed": 120,
+          "total": 272,
+          "pct": 44.12
+        },
+        "الدراسات الإسلامية": {
+          "passed": 37,
+          "total": 73,
+          "pct": 50.68
+        },
+        "العلوم": {
+          "passed": 90,
+          "total": 115,
+          "pct": 78.26
+        },
+        "الفيزياء": {
+          "passed": 15,
+          "total": 42,
+          "pct": 35.71
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ adapters/
 data_public_cache/
 results_allam_rlvr/
 results_modal_ablation/traces_*.json
+results_modal_ablation/ckpt_*/
 results_live/traces/
 data_rlvr_train/train_v2_mixed.jsonl
 data_rlvr_train/valid_v2_mixed.jsonl
