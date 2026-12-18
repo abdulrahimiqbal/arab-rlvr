@@ -29,7 +29,7 @@ tags:
   - reasoning
   - gcc
   - mizanbench
-short_description: MizanBench: 1,097-item deterministic Arabic & GCC RLVR board
+short_description: "1,097-item deterministic Arabic & GCC RLVR benchmark"
 ---
 
 # ⚖️ MizanBench — Sovereign Arabic & GCC RLVR Benchmark
