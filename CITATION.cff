@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "ArabRLVR: Procedural Arabic & Sovereign Saudi RLVR Gym and Post-Training Suite"
+message: "If you use ArabRLVR environments, verifiers, or post-training recipes, please cite this repository."
+type: software
+authors:
+  - family-names: Iqbal
+    given-names: Rahim
+    website: "https://rahimiqbal.com"
+repository-code: "https://github.com/abdulrahimiqbal/arab-rlvr"
+license: MIT
+keywords:
+  - arabic-nlp
+  - rlvr
+  - reinforcement-learning
+  - lean4
+  - z3

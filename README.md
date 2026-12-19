@@ -1,5 +1,8 @@
 # ArabRLVR — Procedural Arabic & Sovereign Saudi RLVR Gym + `ALLaM-7B` Post-Training
 
+[![ArabRLVR CI](https://github.com/abdulrahimiqbal/arab-rlvr/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulrahimiqbal/arab-rlvr/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **An 8-domain zero-contamination procedural Arabic & Sovereign Saudi RLVR environment (`Z3 SMT`, `Lean 4.36.0`, exact zero-float `fractions.Fraction`, and deterministic `Ar-IFEval` verifiers), paired with a reproducible six-way RFT + Online GRPO + Model Soup post-training ablation on HUMAIN's [`humain-ai/ALLaM-7B-Instruct-preview`](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) and live diagnostics on `humain-m3-preview` / `humain-m3-research-preview`.**
 
 - **🏆 #1 Open 7B–9B Model (`ALLaM-7B-ArabRLVR-v2`, `63.30%` Macro, `p = 1.91e-7`):** https://huggingface.co/Rahimiqbal/ALLaM-7B-ArabRLVR-v2
